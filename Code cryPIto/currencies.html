@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CryPlto - Currencies</title>
+  <link rel="stylesheet" href="currencies.css" />
+</head>
+<body>
+  <div class="animated-background"></div>
+
+  <header class="navbar">
+    <div class="logo">cryPlto</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="home.html" class="nav-link">Home</a></li>
+        <li><a href="currencies.html" class="nav-link active">Currencies</a></li>
+        <li><a href="learn.html" class="nav-link">Learn</a></li>
+        <li><a href="benefits.html" class="nav-link">Benefits</a></li>
+      </ul>
+    </nav>
+    <button class="register-btn" onclick="location.href='register.html'">Register</button>
+  </header>
+
+  <section class="page-intro">
+    <h1 class="gradient-text">Cryptocurrency Market</h1>
+    <p><strong>Explore the top performing digital assets</strong></p>
+  </section>
+
+  <section class="live-coins-section">
+    <div class="container">
+      <div class="live-coins-card">
+        <div class="card-header">
+          <span class="live-indicator"></span>
+          <h2>Live Top 4 Coins</h2>
+        </div>
+        <div class="coin-list" id="top-coins-list">
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="all-coins-section">
+    <h2 class="section-title gradient-text-alt">All Coins on the Market</h2>
+    <p class="section-subtitle"><strong>Explore a comprehensive list of cryptocurrencies, offering real-time market data to guide your investment journey.</strong></p>
+
+    <div class="container">
+      <div class="all-coins-table-card">
+        <div class="table-header">
+          <div class="table-col coin-col">COIN</div>
+          <div class="table-col symbol-col">SYMBOL</div>
+          <div class="table-col price-col">PRICE</div>
+          <div class="table-col change-col">CHANGE (24H)</div>
+        </div>
+        <div class="table-body" id="all-coins-table-body">
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="currencies.js"></script>
+</body>
+</html>

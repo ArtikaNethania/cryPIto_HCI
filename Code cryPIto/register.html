@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cryPito - Register</title>
+    <link rel="stylesheet" href="register.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="spline-background">
+        <iframe src='https://my.spline.design/worldplanet-uIC7E9ca6wVaCj04dfbpnKVz/' frameborder='0' width='100%' height='100%'></iframe>
+    </div>
+
+    <div class="animated-particles">
+        <div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div>
+    </div>
+
+
+    <header class="navbar">
+        <div class="logo">cryPito</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="currencies.html" class="nav-link">Currencies</a></li>
+                <li><a href="learn.html" class="nav-link">Learn</a></li>
+                <li><a href="benefits.html" class="nav-link">Benefits</a></li>
+            </ul>
+        </nav>
+        <button class="register-btn" onclick="location.href='register.html'">Do It!</button>
+    </header>
+
+    <main class="register-container">
+        <div class="register-card">
+            <h2>Welcome to <span class="crypito-text">cryPito</span>!</h2>
+            <h1 class="gradient-text">Register</h1>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                    <div class="error-message" id="usernameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a password" required>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <select id="country" required>
+                        <option value="">Select your country</option>
+                        </select>
+                    <div class="error-message" id="countryError"></div>
+                </div>
+
+                <div class="form-group account-type-group">
+                    <label>Account Type</label>
+                    <div class="radio-buttons">
+                        <label class="radio-label">
+                            <input type="radio" name="accountType" value="personal" checked>
+                            Personal
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accountType" value="business">
+                            Business
+                        </label>
+                    </div>
+                    <div class="error-message" id="accountTypeError"></div>
+                </div>
+
+                <button type="submit" class="register-submit-btn">Register</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="register.js"></script>
+</body>
+</html>

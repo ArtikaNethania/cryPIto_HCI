@@ -1,0 +1,477 @@
+:root {
+    --purple-main: #8B5CF6;
+    --purple-light: #A988F5;
+    --purple-lighter: #CDB7FF;
+    --purple-dark: #1F0F42;
+    --purple-darker: #342456;
+    --text-light: #E0DAFF;
+    --text-white: #FFFFFF;
+    --card-bg-transparent: rgba(205, 183, 255, 0.1);
+    --card-bg-gradient-start: #342456;
+    --card-bg-gradient-end: #1F0F42;
+    --guide-card-bg-start: #4A3A70;
+    --guide-card-bg-end: #2F1E50;
+
+    --shadow-light: rgba(165, 142, 255, 0.4);
+    --shadow-dark: rgba(0, 0, 0, 0.4);
+
+    --nav-active-color: #A988F5;
+}
+
+
+/* Learn Page Content */
+.learn-page-content {
+    padding: 4rem 10% 4rem;
+    color: var(--text-white);
+    text-align: center;
+    position: relative;
+}
+
+.learn-title {
+    font-size: 4.5rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(90deg, var(--text-white), var(--purple-main));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.learn-page-description {
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* FAQ Section */
+.faq-section {
+    margin-bottom: 4rem;
+    padding-top: 2rem;
+}
+
+.faq-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(90deg, var(--purple-main), var(--text-white));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background-color: var(--card-bg-transparent);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+}
+
+.faq-item:hover {
+    box-shadow: 0 8px 25px var(--shadow-light);
+    transform: translateY(-5px);
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px 25px;
+    background: transparent;
+    border: none;
+    color: var(--text-white);
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question:hover {
+    background-color: rgba(205, 183, 255, 0.15);
+}
+
+.faq-question .arrow {
+    transition: transform 0.3s ease;
+    font-weight: normal;
+    font-size: 1.8rem;
+    color: var(--purple-lighter);
+}
+
+.faq-item.active .faq-question .arrow {
+    transform: rotate(90deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+    padding: 0 25px;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 300px;
+    padding: 10px 25px 20px;
+}
+
+.faq-answer p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    text-align: left;
+}
+.faq-answer p strong {
+    color: var(--purple-light);
+}
+
+/* Guides Section */
+.guides-section {
+    margin-bottom: 4rem;
+}
+
+.guides-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(90deg, var(--purple-main), var(--text-white));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateX(50px);
+}
+
+.guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.guide-card {
+    background: linear-gradient(135deg, var(--guide-card-bg-start), var(--guide-card-bg-end));
+    border-radius: 15px;
+    padding: 30px 20px;
+    box-shadow: 0 8px 25px var(--shadow-dark);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+}
+
+.guide-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 40px var(--shadow-light);
+}
+
+.guide-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    color: var(--purple-lighter);
+    text-shadow: 0 0 10px rgba(165, 142, 255, 0.7);
+    transition: color 0.3s ease;
+}
+.guide-card:hover .guide-icon {
+    color: var(--text-white);
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+}
+
+.guide-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--purple-lighter);
+}
+
+.guide-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+.guide-card p strong {
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+/* Tips Section */
+.tips-section {
+    margin-bottom: 4rem;
+}
+
+.tips-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(90deg, var(--purple-main), var(--text-white));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto 30px;
+}
+
+.tip-card, .portfolio-tip-card {
+    background-color: var(--card-bg-transparent);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+}
+
+.tip-card:hover, .portfolio-tip-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 40px var(--shadow-light);
+}
+
+.tip-card h3, .portfolio-tip-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--purple-lighter);
+    text-align: center;
+}
+
+.tip-card ul, .portfolio-tip-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tip-card li, .portfolio-tip-card li {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.checkmark-icon {
+    font-size: 1.2rem;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+    color: var(--purple-light);
+    text-shadow: 0 0 5px rgba(165, 142, 255, 0.5);
+}
+
+
+.portfolio-tip-card {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Animated Background for Learn Page */
+.animated-background-learn {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.2), transparent 70%),
+        radial-gradient(circle at 70% 80%, rgba(61, 65, 252, 0.15), transparent 60%),
+        radial-gradient(circle at 40% 50%, rgba(169, 136, 245, 0.1), transparent 50%),
+        linear-gradient(135deg, #0a0a0a, #1a0f3d, #2e1a61, #0a0a0a);
+    background-size: 400% 400%, 300% 300%, 200% 200%, 400% 400%;
+    animation:
+        gradientPulseLearn 25s ease infinite,
+        backgroundPanLearn 40s linear infinite,
+        starryTwinkleLearn 3s ease-in-out infinite alternate,
+        nebulaShiftLearn 20s linear infinite;
+    z-index: -1;
+}
+
+/* Keyframes for dynamic background */
+@keyframes gradientPulseLearn {
+    0% { background-position: 0% 50%, 0% 0%, 0% 0%, 0% 50%; }
+    25% { background-position: 50% 100%, 20% 100%, 50% 0%, 50% 100%; }
+    50% { background-position: 100% 50%, 100% 0%, 100% 50%, 100% 50%; }
+    75% { background-position: 50% 0%, 80% 0%, 50% 100%, 50% 0%; }
+    100% { background-position: 0% 50%, 0% 0%, 0% 0%, 0% 50%; }
+}
+
+@keyframes backgroundPanLearn {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 0%; }
+}
+
+@keyframes starryTwinkleLearn {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+@keyframes nebulaShiftLearn {
+    0% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+    100% { background-position: 100% 100%, -100% 100%, 100% -100%, 0% 0%; }
+}
+
+
+/* General Animations for Scroll Triggering */
+.is-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    animation-fill-mode: forwards !important;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Initial Hidden States for Elements to be Animated */
+.section-title {
+    opacity: 0;
+}
+.faq-section h2 {
+    transform: translateX(-50px);
+}
+.guides-section h2 {
+    transform: translateX(50px);
+}
+.tips-section h2 {
+    transform: translateX(-50px);
+}
+
+
+/* Responsive Adjustments for Learn Page */
+@media screen and (max-width: 768px) {
+    .learn-page-content {
+      padding: 3rem 5% 2rem;
+    }
+
+    .learn-title {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .learn-page-description {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .faq-section h2, .guides-section h2, .tips-section h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .faq-question {
+      font-size: 1.1rem;
+      padding: 15px 20px;
+    }
+
+    .faq-answer {
+      padding: 0 20px;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      padding: 10px 20px 15px;
+    }
+
+    .faq-answer p {
+      font-size: 0.95rem;
+    }
+
+    .guides-grid, .tips-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .guide-card, .tip-card, .portfolio-tip-card {
+      padding: 25px;
+    }
+
+    .guide-card h3, .tip-card h3, .portfolio-tip-card h3 {
+      font-size: 1.25rem;
+    }
+
+    .guide-card p, .tip-card li, .portfolio-tip-card li {
+      font-size: 0.95rem;
+    }
+
+    .guide-icon {
+        font-size: 3rem;
+    }
+
+    .checkmark-icon {
+      font-size: 1rem;
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+    }
+}
+
+/* Active Navigation Link */
+.nav-link.active-nav-link {
+    color: var(--nav-active-color) !important;
+    font-weight: bold;
+}

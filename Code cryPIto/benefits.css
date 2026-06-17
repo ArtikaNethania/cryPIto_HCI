@@ -1,0 +1,417 @@
+:root {
+    --dark-bg-color: #0a0a0a;
+    --medium-purple: rgba(205, 183, 255, 0.2);
+    --light-purple: #8e71c6;
+    --white: #ffffff;
+    --text-color: #e0e0e0;
+    --accent-blue: #6c5ce7;
+    --gradient-text-start: #FFFFFF;
+    --gradient-text-end: #8B5CF6;
+    --hover-card-bg: rgba(205, 183, 255, 0.3);
+    --navbar-bg: rgba(0, 0, 0, 0.8);
+    --nav-active-link: #a58eff;
+    --logo-gradient-start: #A988F5;
+    --logo-gradient-end: #3D41FC;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    background-color: var(--dark-bg-color);
+}
+
+/*  Animated Background */
+.animated-background {
+position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 50px 50px,
+        radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 25px 25px / 50px 50px,
+        radial-gradient(circle at 15% 85%, #1a0f3d 0%, transparent 60%) 0% 0% / 100% 100%,
+        radial-gradient(circle at 85% 15%, #2e1a61 0%, transparent 60%) 0% 0% / 100% 100%,
+        linear-gradient(135deg, #0a0a0a, #1a0f3d, #2e1a61, #0a0a0a);
+
+    background-size: 50px 50px, 50px 50px, 100% 100%, 100% 100%, 400% 400%;
+    background-position: 0 0, 0 0, 0% 0%, 0% 0%, 0% 50%;
+    background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+    animation:
+        starryField 60s linear infinite,
+        backgroundShift 25s ease-in-out infinite alternate,
+        gradientPulse 20s ease infinite,
+        baseGradientPan 30s linear infinite;
+    filter: brightness(0.8);
+}
+
+@keyframes backgroundShift {
+    0% { background-position: 0 0, 0 0, 0% 0%, 100% 100%, 0% 50%; }
+    33% { background-position: 0 0, 0 0, 20% 80%, 80% 20%, 33% 33%; }
+    66% { background-position: 0 0, 0 0, 40% 60%, 60% 40%, 66% 66%; }
+    100% { background-position: 0 0, 0 0, 0% 0%, 100% 100%, 100% 50%; }
+}
+
+@keyframes gradientPulse {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 100%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 0%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes starryField {
+    from { background-position: 0 0, 25px 25px, 0% 0%, 0% 0%, 0% 50%; }
+    to { background-position: 50px 50px, 75px 75px, 0% 0%, 0% 0%, 0% 50%; }
+}
+
+@keyframes baseGradientPan {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+
+/* Navigation Bar */
+.navbar {
+    position: sticky;
+    top: 0;
+    background: var(--navbar-bg);
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 999;
+    backdrop-filter: blur(10px);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, var(--logo-gradient-start), var(--logo-gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+.logo:hover {
+    transform: scale(0.95);
+}
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s ease-in-out;
+}
+.nav-link:hover {
+    color: var(--nav-active-link);
+}
+.nav-link.active {
+    color: var(--nav-active-link);
+    font-weight: bold;
+}
+.register-btn {
+    background: var(--nav-active-link);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease-in-out, transform 0.2s ease-out;
+}
+.register-btn:hover {
+    opacity: 0.8;
+}
+.register-btn:active {
+    transform: scale(0.98);
+}
+
+
+/* Hero Section */
+.hero-section {
+    text-align: center;
+    padding: 80px 5% 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: slideInUp 1s ease-out forwards;
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-section h1.gradient-text {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--gradient-text-start), var(--gradient-text-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-section p {
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+/* Benefits Grid */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.benefit-card {
+    background-color: var(--medium-purple);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    animation: fadeIn 1s ease-out forwards;
+    animation-delay: 0.2s;
+}
+
+.benefit-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(139, 92, 246, 0.4) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+    transform: scale(0.5);
+    z-index: -1;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    background-color: var(--hover-card-bg);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+}
+
+.benefit-card:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.icon-wrapper {
+    background: linear-gradient(45deg, var(--light-purple), var(--accent-blue));
+    color: var(--white);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.benefit-card h2.gradient-text-alt {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--gradient-text-start), var(--gradient-text-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.benefit-card p {
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+/* Call to Action Section */
+.cta-section {
+    text-align: center;
+    padding: 80px 5%;
+    margin-top: 50px;
+    position: relative;
+    overflow: hidden;
+    color: var(--white);
+    animation: fadeIn 1s ease-out forwards;
+    animation-delay: 0.4s;
+    min-height: 800px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 100px;
+}
+
+/* Spline animation container */
+.spline-animation-container.full-page-spline {
+    position: absolute;
+    top: -10%;
+    left: 0;
+    width: 120%;
+    height: 120%;
+    transform: translateX(-10%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.25;
+    overflow: hidden;
+}
+
+.spline-animation-container.full-page-spline iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+.cta-section h2.gradient-text {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(90deg, var(--gradient-text-start), var(--gradient-text-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cta-btn {
+    background: linear-gradient(90deg, #8e71c6, #6c5ce7);
+    color: var(--white);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* General Fade In Animation for sections */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 1rem 1rem;
+    }
+    .nav-links {
+        gap: 1.5rem;
+    }
+    .spline-animation-container.full-page-spline {
+        width: 150%;
+        height: 150%;
+        top: -20%;
+        transform: translateX(-25%);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1rem;
+    }
+    .nav-links {
+        flex-direction: column;
+        margin-top: 1rem;
+        gap: 1rem;
+    }
+    .register-btn {
+        margin-top: 1rem;
+    }
+
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-section p {
+        font-size: 1rem;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefit-card h2 {
+        font-size: 1.4rem;
+    }
+
+    .benefit-card p {
+        font-size: 0.85rem;
+    }
+
+    .cta-section {
+        min-height: 500px;
+    }
+
+    .cta-section h2 {
+        font-size: 1.8rem;
+    }
+    .spline-animation-container.full-page-spline {
+        opacity: 0.15;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .register-btn {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-section p {
+        font-size: 0.9rem;
+    }
+
+    .cta-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}

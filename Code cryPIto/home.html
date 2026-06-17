@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CryPlto</title>
+  <link rel="stylesheet" href="home.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="animated-background"></div>
+
+  <header class="navbar">
+    <div class="logo">cryPlto</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="home.html" class="nav-link active">Home</a></li>
+        <li><a href="currencies.html" class="nav-link">Currencies</a></li>
+        <li><a href="learn.html" class="nav-link">Learn</a></li>
+        <li><a href="benefits.html" class="nav-link">Benefits</a></li>
+      </ul>
+    </nav>
+    <button class="register-btn" onclick="location.href='register.html'">Register</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="gradient-text">Beyond Tomorrow's Finance</h1>
+      <p><strong>Innovate. Invest. Thrive. Your Gateway to the Decentralized Future.</strong></p>
+      <button class="btn" onclick="location.href='register.html'">Sign up</button>
+    </div>
+    <div class="hero-image">
+      <img src="building.png" alt="Building" />
+    </div>
+  </section>
+
+  <section class="live-coins-section">
+    <div class="container">
+      <div class="live-coins-card">
+        <div class="card-header">
+          <span class="live-indicator"></span>
+          <h2>Live Top 4 Coins</h2>
+        </div>
+        <div class="coin-list" id="coin-list"></div>
+        <div style="text-align: center;">
+          <button class="btn btn-view-all-coins" onclick="location.href='currencies.html'">View All Coins</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="learn-section">
+    <div class="spline-animation-learn">
+        <iframe src='https://my.spline.design/abstractnirvana-SbD9v4wOlZbY1SIWahxahBty/' frameborder='0' width='100%' height='100%'></iframe>
+    </div>
+    <h2>New to <span>Crypto?</span></h2>
+    <div class="learn-card">
+      <p>The world of crypto can seem complex, but we at cryPlto are here to simplify it. Learn the basics, discover the potential, and start your journey with confidence.</p>
+      <button class="btn" onclick="location.href='learn.html'">Learn More</button>
+    </div>
+  </section>
+
+  <script src="home.js"></script>
+</body>
+</html>

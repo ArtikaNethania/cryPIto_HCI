@@ -1,0 +1,567 @@
+:root {
+    --dark-bg-color: #0a0a0a;
+    --card-bg: rgba(205, 183, 255, 0.15); 
+    --input-bg: rgba(99, 102, 241, 0.2);
+    --input-border: rgba(255, 255, 255, 0.15);
+    --input-focus-border: #8B5CF6;
+    --placeholder-color: rgba(255, 255, 255, 0.5);
+    --text-color: #e0e0e0;
+
+    --gradient-h1-start: #CDB7FF;
+    --gradient-h1-end: #3F43FF;
+
+    --btn-register-start: #6366F1;
+    --btn-register-end: #8B5CF6;
+
+   
+    --navbar-height: 80px; 
+    --navbar-bg: rgba(0, 0, 0, 0.8);
+    --nav-active-link: #a58eff;
+    --logo-gradient-start: #A988F5;
+    --logo-gradient-end: #3D41FC;
+
+    --error-color: #ff6b6b;
+
+    --card-gradient-top: #100A1D;
+    --card-gradient-bottom: #110037;
+    --card-stroke-color: #6366F1;
+    --card-shadow-color: rgba(99, 102, 241, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    background-color: var(--dark-bg-color); 
+}
+
+/*  Animated Backgrounds  */
+.spline-background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0.3;
+    filter: brightness(0.7) blur(2px);
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3; 
+    background: linear-gradient(135deg, #0a0a0a, #1a0f3d, #2e1a61, #0a0a0a);
+    background-size: 400% 400%;
+    animation: gradientPulse 20s ease infinite;
+}
+
+@keyframes gradientPulse {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 100%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 0%; }
+    100% { background-position: 0% 50%; }
+}
+
+.animated-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2; 
+    background: transparent;
+    overflow: hidden;
+}
+
+.animated-particles div {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    opacity: 0;
+    animation: particleFall 20s linear infinite;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.7); 
+}
+
+.animated-particles div:nth-child(1) { width: 3px; height: 3px; left: 10%; animation-delay: 0s; animation-duration: 15s; }
+.animated-particles div:nth-child(2) { width: 4px; height: 4px; left: 20%; animation-delay: 2s; animation-duration: 18s; }
+.animated-particles div:nth-child(3) { width: 2px; height: 2px; left: 30%; animation-delay: 4s; animation-duration: 12s; }
+.animated-particles div:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 6s; animation-duration: 20s; }
+.animated-particles div:nth-child(5) { width: 3px; height: 3px; left: 50%; animation-delay: 8s; animation-duration: 16s; }
+.animated-particles div:nth-child(6) { width: 4px; height: 4px; left: 60%; animation-delay: 1s; animation-duration: 17s; }
+.animated-particles div:nth-child(7) { width: 2px; height: 2px; left: 70%; animation-delay: 3s; animation-duration: 13s; }
+.animated-particles div:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 5s; animation-duration: 19s; }
+.animated-particles div:nth-child(9) { width: 3px; height: 3px; left: 90%; animation-delay: 7s; animation-duration: 14s; }
+.animated-particles div:nth-child(10) { width: 4px; height: 4px; left: 5%; animation-delay: 9s; animation-duration: 21s; }
+.animated-particles div:nth-child(11) { width: 2px; height: 2px; left: 15%; animation-delay: 10s; animation-duration: 11s; }
+.animated-particles div:nth-child(12) { width: 5px; height: 5px; left: 25%; animation-delay: 11s; animation-duration: 22s; }
+.animated-particles div:nth-child(13) { width: 3px; height: 3px; left: 35%; animation-delay: 12s; animation-duration: 17s; }
+.animated-particles div:nth-child(14) { width: 4px; height: 4px; left: 45%; animation-delay: 13s; animation-duration: 15s; }
+.animated-particles div:nth-child(15) { width: 2px; height: 2px; left: 55%; animation-delay: 14s; animation-duration: 10s; }
+
+
+@keyframes particleFall {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(100vh) translateX(50px); opacity: 0; }
+}
+
+
+.navbar {
+    position: sticky;
+    top: 0;
+    background: var(--navbar-bg);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 999;
+    height: var(--navbar-height); 
+    backdrop-filter: blur(10px);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, var(--logo-gradient-start), var(--logo-gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+.logo:hover {
+    transform: scale(0.95);
+}
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+.nav-link {
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s ease-in-out;
+}
+.nav-link:hover {
+    color: var(--nav-active-link);
+}
+
+.nav-link.active {
+    color: var(--nav-active-link);
+    font-weight: bold;
+}
+
+.register-btn {
+    background: var(--nav-active-link);
+    color: white; 
+    border: none;
+    padding: 0.6rem 1.4rem; 
+    border-radius: 20px;
+    font-size: 1rem; 
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease-in-out, transform 0.2s ease-out;
+}
+.register-btn:hover {
+    opacity: 0.8;
+}
+.register-btn:active {
+    transform: scale(0.98);
+}
+
+/*  Register Container and Card  */
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 10px;
+    padding-right: 10px;
+    min-height: calc(100vh - var(--navbar-height));
+    box-sizing: border-box;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.register-card {
+    background: linear-gradient(180deg, var(--card-gradient-top), var(--card-gradient-bottom));
+    border: 1px solid var(--card-stroke-color);
+    border-radius: 50px;
+    padding: 18px 25px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 0 20px var(--card-shadow-color);
+    text-align: center;
+    backdrop-filter: blur(8px);
+    animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Animasi untuk card masuk */
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.register-card h2 {
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+}
+.register-card h2 .crypito-text {
+    font-weight: bold;
+    background: linear-gradient(90deg, var(--logo-gradient-start), var(--logo-gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline;
+}
+
+
+.register-card h1.gradient-text {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--gradient-h1-start), var(--gradient-h1-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.form-group {
+    text-align: left;
+    margin-bottom: 8px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: slideUpFadeIn 0.5s ease-out forwards;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.2s; }
+.form-group:nth-child(3) { animation-delay: 0.3s; }
+.form-group:nth-child(4) { animation-delay: 0.4s; }
+.form-group:nth-child(5) { animation-delay: 0.5s; }
+.form-group:nth-child(6) { animation-delay: 0.6s; }
+
+
+@keyframes slideUpFadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+
+.form-group label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-color);
+    margin-bottom: 3px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select {
+    width: 100%;
+    padding: 5px 12px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 20px;
+    color: var(--text-color);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    height: 32px;
+}
+
+.form-group input::placeholder,
+.form-group select option:first-child {
+    color: var(--placeholder-color);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+}
+
+/* Account Type Radio Buttons */
+.account-type-group .radio-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.account-type-group .radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    padding: 3px 8px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    height: 28px;
+}
+
+.account-type-group .radio-label:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--input-focus-border);
+}
+
+.account-type-group input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--input-border);
+    border-radius: 50%;
+    margin-right: 5px;
+    position: relative;
+    outline: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.account-type-group input[type="radio"]:checked {
+    border-color: var(--btn-register-start);
+    background-color: var(--btn-register-start);
+}
+
+.account-type-group input[type="radio"]:checked::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background-color: var(--white);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Error Messages */
+.error-message {
+    color: var(--error-color);
+    font-size: 0.6rem;
+    margin-top: 2px;
+    height: 12px;
+    text-align: left;
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+
+.form-group.error .error-message {
+    opacity: 1;
+}
+
+.form-group.error input,
+.form-group.error select {
+    border-color: var(--error-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.3);
+}
+
+
+/* Register Button styling */
+.register-submit-btn {
+    width: 70%;
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 8px;
+    background: linear-gradient(90deg, var(--btn-register-start), var(--btn-register-end));
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    margin-top: 12px;
+    display: block;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: slideUpFadeIn 0.5s ease-out forwards 0.7s;
+}
+
+.register-submit-btn:hover {
+    background: linear-gradient(90deg, var(--btn-register-end), var(--btn-register-start));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+.register-submit-btn:active {
+    transform: translateY(0);
+}
+
+
+/*  Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.8rem 1rem;
+        height: auto; 
+    }
+    .nav-links {
+        flex-direction: column;
+        margin-top: 0.8rem;
+        gap: 0.8rem;
+    }
+    .register-btn {
+        margin-top: 0.8rem;
+        padding: 0.5rem 1.2rem; 
+        font-size: 0.9rem; 
+    }
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .register-container {
+        padding: 8px;
+        min-height: calc(100vh - var(--navbar-height));
+    }
+
+    .register-card {
+        padding: 12px 18px;
+        max-width: 98%;
+    }
+
+    .register-card h1.gradient-text {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+    }
+    .register-card h2 {
+        font-size: 0.85rem;
+        margin-bottom: 3px;
+    }
+
+    .form-group {
+        margin-bottom: 7px;
+    }
+    .form-group label {
+        font-size: 0.65rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        height: 30px;
+    }
+    .account-type-group .radio-buttons {
+        gap: 6px;
+    }
+    .account-type-group .radio-label {
+        font-size: 0.8rem;
+        padding: 3px 8px;
+        height: 25px;
+    }
+    .account-type-group input[type="radio"] {
+        width: 10px; height: 10px;
+        margin-right: 4px;
+    }
+    .account-type-group input[type="radio"]:checked::before {
+        width: 3px; height: 3px;
+    }
+
+    .error-message {
+        font-size: 0.55rem;
+        height: 11px;
+    }
+
+    .register-submit-btn {
+        width: 85%;
+        padding: 7px;
+        font-size: 0.8rem;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.2rem;
+    }
+    .nav-link {
+        font-size: 0.85rem;
+    }
+    .register-btn {
+        font-size: 0.8rem; 
+        padding: 0.4rem 1rem; 
+    }
+
+    .register-container {
+        padding: 5px;
+        min-height: calc(100vh - var(--navbar-height));
+    }
+
+    .register-card {
+        padding: 10px 15px;
+        max-width: 100%;
+        border-radius: 40px;
+    }
+    .register-card h1.gradient-text {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+    .register-card h2 {
+        font-size: 0.75rem;
+        margin-bottom: 2px;
+    }
+
+    .form-group {
+        margin-bottom: 5px;
+    }
+    .form-group label {
+        font-size: 0.6rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        font-size: 0.7rem;
+        height: 28px;
+        padding: 3px 6px;
+    }
+    .account-type-group .radio-label {
+        font-size: 0.7rem;
+        height: 23px;
+        padding: 1px 5px;
+    }
+    .error-message {
+        font-size: 0.5rem;
+        height: 10px;
+    }
+
+    .register-submit-btn {
+        font-size: 0.75rem;
+        padding: 5px;
+        margin-top: 8px;
+    }
+}
